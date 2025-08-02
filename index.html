@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExecutiveShop - Ecommerce Premium</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <!-- Agregar SweetAlert2 desde CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  </head>
+  <body>
+    <!-- Navbar Ejecutivo -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="./layouts/admin.html">
+          <i class="fas fa-crown me-2"></i>ExecutiveShop
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="./layouts/login.html">
+                <i class="fas fa-user me-1"></i> Iniciar sesión
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#"
+                ><i class="fas fa-home me-1"></i> Inicio</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#products"
+                ><i class="fas fa-box-open me-1"></i> Productos</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./layouts/about.html"
+                ><i class="fas fa-info-circle me-1"></i> Nosotros</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact"
+                ><i class="fas fa-envelope me-1"></i> Contacto</a
+              >
+            </li>
+          </ul>
+          <div class="ms-lg-3 mt-3 mt-lg-0">
+            <button
+              class="btn btn-outline-light position-relative"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#cartOffcanvas"
+            >
+              <i class="fas fa-shopping-cart"></i>
+              <span
+                id="cart-count"
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                >0</span
+              >
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section bg-dark text-white py-5">
+      <div class="container py-5 mt-5">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h1 class="display-4 fw-bold mb-4">
+              Productos Premium para Profesionales
+            </h1>
+            <p class="lead mb-4">
+              Descubre nuestra exclusiva selección de artículos diseñados para
+              ejecutivos como tú.
+            </p>
+            <a href="#products" class="btn btn-primary btn-lg px-4 me-2"
+              >Explorar</a
+            >
+            <a href="#" class="btn btn-outline-light btn-lg px-4">Ofertas</a>
+          </div>
+          <div class="col-lg-6 d-none d-lg-block">
+            <img
+              src="./assets/img/Philips-presenta-los-nuevos-televisores-Ambilight-OLED-y-Mini-LED.jpg"
+              alt="Producto destacado"
+              class="img-fluid rounded shadow"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Productos -->
+    <section id="products" class="py-5 bg-light">
+      <div class="container">
+        <div class="row mb-4">
+          <div class="col-12">
+            <h2 class="fw-bold text-center mb-3">Nuestros Productos</h2>
+            <p class="text-muted text-center">
+              Selección exclusiva para profesionales exigentes
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4" id="product-list">
+          <!-- Los productos se cargarán dinámicamente con JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Carrito Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+      <div class="offcanvas-header bg-dark text-white">
+        <h5 class="offcanvas-title">Tu Carrito de Compras</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+        ></button>
+      </div>
+      <div class="offcanvas-body">
+        <div id="cart-items" class="mb-3">
+          <!-- Los items del carrito se cargarán aquí -->
+          <p class="text-muted text-center py-3">Tu carrito está vacío</p>
+        </div>
+        <div class="border-top pt-3">
+          <div class="d-flex justify-content-between mb-2">
+            <span>Subtotal:</span>
+            <span id="cart-subtotal">$0.00</span>
+          </div>
+          <div class="d-flex justify-content-between mb-3">
+            <span>Envío:</span>
+            <span id="cart-shipping">$0.00</span>
+          </div>
+          <div class="d-flex justify-content-between fw-bold fs-5">
+            <span>Total:</span>
+            <span id="cart-total">$0.00</span>
+          </div>
+          <button id="checkout-btn" class="btn btn-primary w-100 mt-3" disabled>
+            Proceder al Pago
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contacto -->
+    <section id="contact" class="py-5 bg-light position-relative">
+      <div class="container">
+        <div class="row mb-5 align-items-center">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3496.1479732430607!2d-66.93936744962362!3d-28.8046639279466!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94270a5097349a99%3A0x95ff7dc2ed22851f!2sAnillaco%2C%20La%20Rioja!5e0!3m2!1ses!2sar!4v1753504485972!5m2!1ses!2sar"
+              width="100%"
+              height="400"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+          <div class="col-lg-6">
+            <h2 class="fw-bold mb-3">Contáctanos</h2>
+            <p class="text-muted mb-4">
+              ¿Tenés dudas, sugerencias o simplemente querés saludar? Completá
+              el formulario y te responderemos a la brevedad.
+            </p>
+            <form>
+              <div class="mb-3">
+                <label for="name" class="form-label">Nombre</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="name"
+                  placeholder="Tu nombre"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  placeholder="nombre@ejemplo.com"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label">Mensaje</label>
+                <textarea
+                  class="form-control"
+                  id="message"
+                  rows="5"
+                  placeholder="Tu mensaje..."
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                Enviar mensaje
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal de Detalle de Producto -->
+    <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title" id="productModalLabel">
+              Título del Producto
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                <img
+                  id="modal-product-image"
+                  src=""
+                  alt=""
+                  class="img-fluid rounded"
+                />
+              </div>
+              <div class="col-md-6">
+                <h5 id="modal-product-name" class="fw-bold mb-3"></h5>
+                <p id="modal-product-description" class="text-muted"></p>
+                <p class="fw-bold fs-5 text-primary mb-3">
+                  $<span id="modal-product-price"></span>
+                </p>
+                <button
+                  id="modal-add-to-cart"
+                  class="btn btn-primary d-flex align-items-center gap-2"
+                  data-id=""
+                >
+                  <i class="fas fa-cart-plus"></i>
+                  <span>Añadir al carrito</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 mb-4 mb-lg-0">
+            <h5 class="fw-bold mb-3">
+              <i class="fas fa-crown me-2"></i>ExecutiveShop
+            </h5>
+            <p>
+              Tienda en línea premium para profesionales exigentes que buscan
+              calidad y exclusividad.
+            </p>
+            <div class="social-icons">
+              <a href="#" class="text-white me-2"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="text-white me-2"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" class="text-white me-2"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="text-white"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6 mb-4 mb-md-0">
+            <h5 class="fw-bold mb-3">Enlaces</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="#" class="text-white-50">Inicio</a></li>
+              <li class="mb-2">
+                <a href="#products" class="text-white-50">Productos</a>
+              </li>
+              <li class="mb-2">
+                <a href="#about" class="text-white-50">Nosotros</a>
+              </li>
+              <li><a href="#contact" class="text-white-50">Contacto</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+            <h5 class="fw-bold mb-3">Contacto</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <i class="fas fa-map-marker-alt me-2"></i> Av. Ejecutivos 123,
+                CDMX
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-phone me-2"></i> +52 55 1234 5678
+              </li>
+              <li>
+                <i class="fas fa-envelope me-2"></i> info@executiveshop.com
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h5 class="fw-bold mb-3">Newsletter</h5>
+            <p>Suscríbete para recibir nuestras ofertas exclusivas.</p>
+            <div class="input-group mb-3">
+              <input type="email" class="form-control" placeholder="Tu email" />
+              <button class="btn btn-primary" type="button">Enviar</button>
+            </div>
+          </div>
+        </div>
+        <hr class="my-4 bg-secondary" />
+        <div class="row">
+          <div class="col-md-6 text-center text-md-start">
+            <p class="mb-0">
+              &copy; 2023 ExecutiveShop. Todos los derechos reservados.
+            </p>
+          </div>
+          <div class="col-md-6 text-center text-md-end">
+            <p class="mb-0">
+              <a href="#" class="text-white-50 me-2">Términos</a>
+              <a href="#" class="text-white-50">Privacidad</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JS Personalizado -->
+    <script src="./assets/js/script.js"></script>
+  </body>
+</html>

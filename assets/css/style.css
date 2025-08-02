@@ -1,0 +1,115 @@
+:root {
+  --primary-color: #1e3a8a;      /* Azul vivo */
+  --secondary-color: #9333ea;    /* Púrpura vibrante */
+  --accent-color: #f59e0b;       /* Naranja brillante */
+  --light-color: #fef9c3;        /* Amarillo claro */
+  --dark-color: #111827;         /* Azul oscuro casi negro */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 56px;
+    background-color: #f8f9fa;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+}
+
+.navbar-brand {
+    letter-spacing: 1px;
+}
+
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.product-img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-title {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.product-price {
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    border-color: #2980b9;
+}
+
+.badge {
+    font-weight: 500;
+}
+
+.offcanvas-header {
+    padding: 1.5rem;
+}
+
+.cart-item {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.cart-item-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.quantity-control {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+    cursor: pointer;
+}
+
+.quantity-input {
+    width: 40px;
+    text-align: center;
+    border: 1px solid #dee2e6;
+}
+
+@media (min-width: 992px) {
+    body {
+        padding-top: 72px;
+    }
+    
+    .hero-section {
+        padding-top: 8rem;
+        padding-bottom: 8rem;
+    }
+}
